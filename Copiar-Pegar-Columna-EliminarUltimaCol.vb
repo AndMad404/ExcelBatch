@@ -18,7 +18,7 @@ Sub CopiarYpegarColumnaYEliminarUltimaColumna()
     Do While sFile <> ""
         Set wb = Workbooks.Open(sFolder & "\" & sFile)
         For Each ws In wb.Worksheets
-            'Copiar columna "Phone Retail Model" a la columna "phone"
+            'Copiar columna "Phone-Retail" a la columna "Phone"
             ws.Range("P2:P" & ws.Range("P" & Rows.Count).End(xlUp).Row).Copy Destination:=ws.Range("D2")
             
             'Eliminar última columna de la hoja (comenzando desde la segunda fila)
