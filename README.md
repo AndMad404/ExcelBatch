@@ -25,8 +25,8 @@
 
 ---
 
-## Qué problema resuelve?
 <a name="que-problema-resuelve"></a>
+## Qué problema resuelve?
 Procesar manualmente decenas o cientos de archivos Excel es lento y propenso a errores humanos. **ExcelBatch** automatiza las tareas repetitivas más comunes: convertir formatos legacy, normalizar valores en columnas específicas y reorganizar datos estructuralmente — aplicando los cambios sobre **toda una carpeta de archivos en una sola ejecución**.
 
 Casos de uso típicos:
@@ -36,8 +36,8 @@ Casos de uso típicos:
 
 ---
 
-## Scripts disponibles 📦 
 <a name="scripts-disponibles"></a>
+## Scripts disponibles 📦 
 | Script | Función principal | Entrada | Salida |
 |---|---|---|---|
 | `Convert-To-Xlsx.vb` | Convierte `.xls` → `.xlsx` | Carpeta con archivos `.xls` | Archivos `.xlsx` en carpeta destino |
@@ -46,8 +46,8 @@ Casos de uso típicos:
 
 ---
 
-## Proceso Batch ⚙️ 
 <a name="proceso-batch"></a>
+## Proceso Batch ⚙️ 
 Todos los scripts siguen el mismo patrón de tres fases:
 
 ```
@@ -82,8 +82,8 @@ Los cambios se persisten y el libro se cierra antes de pasar al siguiente archiv
 
 ---
 
-## Estructura de Carpetas 📁
 <a name="estructura-de-carpetas"></a>
+## Estructura de Carpetas 📁
 
 ```
 ExcelBatch/
@@ -100,8 +100,8 @@ ExcelBatch/
 
 ---
 
-## Requisitos 🛠️
 <a name="requisitos"></a>
+## Requisitos 🛠️
 
 | Componente | Versión / Detalle |
 |---|---|
@@ -114,8 +114,8 @@ ExcelBatch/
 
 ---
 
-## Instalación y Uso 🚀
 <a name="instalacion-y-uso"></a>
+## Instalación y Uso 🚀
 
 No hay nada que instalar. Solo necesitás Excel y los archivos `.vb`.
 
@@ -162,8 +162,8 @@ Cada macro te guía con ventanas de selección de carpeta. No necesitás editar 
 
 ---
 
-## Referencia de Scripts 📖
 <a name="referencia-de-scripts"></a>
+## Referencia de Scripts 📖
 
 ### `Convert-To-Xlsx.vb` 🔄
 
@@ -227,8 +227,8 @@ CopiarYpegarColumnaYEliminarUltimaColumna()
 
 ---
 
-## Detalles Técnicos 🔬
 <a name="detalles-tecnicos"></a>
+## Detalles Técnicos 🔬
 
 ### Patrón de iteración compartido
 
@@ -276,8 +276,8 @@ Los scripts no usan rangos fijos — detectan el último dato en tiempo de ejecu
 
 ---
 
-## Ejemplo de Ejecución 📤
 <a name="ejemplo-de-ejecucion"></a>
+## Ejemplo de Ejecución 📤
 
 ### `Cambiar-Headunit.vb` — antes y después
 
@@ -305,8 +305,8 @@ La conversión se ha completado.  ✅
 
 ---
 
-## Licencia 📜
 <a name="licencia"></a>
+## Licencia 📜
 
 Distribuido bajo la licencia **MIT**. Consultá el archivo `LICENSE` para más detalles.
 
