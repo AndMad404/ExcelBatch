@@ -12,16 +12,15 @@
 
 ## 📋 Tabla de Contenidos
 
-- [¿Qué problema resuelve?](#-qué-problema-resuelve)
-- [Scripts disponibles](#-scripts-disponibles)
-- [Proceso Batch](#️-proceso-batch)
-- [Estructura de Carpetas](#-estructura-de-carpetas)
-- [Requisitos](#-requisitos)
-- [Instalación y Uso](#-instalación-y-uso)
-- [Referencia de Scripts](#-referencia-de-scripts)
-- [Detalles Técnicos](#-detalles-técnicos)
-- [Ejemplo de Ejecución](#-ejemplo-de-ejecución)
-- [Licencia](#-licencia)
+- [¿Qué problema resuelve?](#qué-problema-resuelve-)
+- [Proceso ETL](#proceso-etl-️)
+- [Estructura de Carpetas](#estructura-de-carpetas-)
+- [Requisitos](#requisitos-️)
+- [Instalación y Uso](#instalación-y-uso-)
+- [Tabla de Transformación de Caracteres](#tabla-de-transformación-de-caracteres-)
+- [Detalles Técnicos](#detalles-técnicos-)
+- [Ejemplo de Salida](#ejemplo-de-salida-)
+- [Licencia](#licencia-)
 
 ---
 
