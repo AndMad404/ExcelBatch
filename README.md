@@ -1,4 +1,4 @@
-# 📊 ExcelBatch — Excel VBA Batch Processing Toolkit
+# ExcelBatch — Excel VBA Batch Processing Toolkit 📊
 
 ![VBA](https://img.shields.io/badge/VBA-Excel%20Macro-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
@@ -10,22 +10,23 @@
 
 ---
 
-## 📋 Tabla de Contenidos
+## Tabla de Contenidos 📋
 
-- [¿Qué problema resuelve?](#qué-problema-resuelve-)
-- [Proceso ETL](#proceso-etl-️)
-- [Estructura de Carpetas](#estructura-de-carpetas-)
-- [Requisitos](#requisitos-️)
-- [Instalación y Uso](#instalación-y-uso-)
-- [Tabla de Transformación de Caracteres](#tabla-de-transformación-de-caracteres-)
-- [Detalles Técnicos](#detalles-técnicos-)
-- [Ejemplo de Salida](#ejemplo-de-salida-)
-- [Licencia](#licencia-)
+- [Qué problema resuelve?](#que-problema-resuelve)
+- [Scripts disponibles](#scripts-disponibles)
+- [Proceso Batch](#proceso-batch)
+- [Estructura de Carpetas](#estructura-de-carpetas)
+- [Requisitos](#requisitos)
+- [Instalación y Uso](#instalacion-y-uso)
+- [Referencia de Scripts](#referencia-de-scripts)
+- [Detalles Técnicos](#detalles-tecnicos)
+- [Ejemplo de Ejecución](#ejemplo-de-ejecucion)
+- [Licencia](#licencia)
 
 ---
 
-## 🎯 ¿Qué problema resuelve?
-
+## Qué problema resuelve?
+<a name="que-problema-resuelve"></a>
 Procesar manualmente decenas o cientos de archivos Excel es lento y propenso a errores humanos. **ExcelBatch** automatiza las tareas repetitivas más comunes: convertir formatos legacy, normalizar valores en columnas específicas y reorganizar datos estructuralmente — aplicando los cambios sobre **toda una carpeta de archivos en una sola ejecución**.
 
 Casos de uso típicos:
@@ -35,8 +36,8 @@ Casos de uso típicos:
 
 ---
 
-## 📦 Scripts disponibles
-
+## Scripts disponibles 📦 
+<a name="scripts-disponibles"></a>
 | Script | Función principal | Entrada | Salida |
 |---|---|---|---|
 | `Convert-To-Xlsx.vb` | Convierte `.xls` → `.xlsx` | Carpeta con archivos `.xls` | Archivos `.xlsx` en carpeta destino |
@@ -45,8 +46,8 @@ Casos de uso típicos:
 
 ---
 
-## ⚙️ Proceso Batch
-
+## Proceso Batch ⚙️ 
+<a name="proceso-batch"></a>
 Todos los scripts siguen el mismo patrón de tres fases:
 
 ```
@@ -67,21 +68,22 @@ Todos los scripts siguen el mismo patrón de tres fases:
 ╚══════════════════╩══════════════════════════╩══════════════════════════╝
 ```
 
-### 🟡 Scan — `FileDialog` + `Dir()`
+### Scan — `FileDialog` + `Dir()` 🟡
 
 Cada macro abre un diálogo para que el usuario seleccione la carpeta de trabajo. Luego usa `Dir()` para iterar sobre todos los archivos `.xlsx` (o `.xls`) dentro de ella, sin necesidad de listarlos manualmente.
 
-### 🔵 Process — Operación específica por script
+### Process — Operación específica por script 🔵
 
 Cada archivo se abre con `Workbooks.Open()` y se le aplica la transformación correspondiente: normalización por `Select Case`, copia de rangos con `.Copy Destination`, eliminación de columnas, o `SaveAs` con nuevo formato.
 
-### 🟢 Save — `wb.Save` / `wb.Close`
+### Save — `wb.Save` / `wb.Close` 🟢
 
 Los cambios se persisten y el libro se cierra antes de pasar al siguiente archivo. Esto mantiene bajo el uso de memoria y evita conflictos entre archivos.
 
 ---
 
-## 📁 Estructura de Carpetas
+## Estructura de Carpetas 📁
+<a name="estructura-de-carpetas"></a>
 
 ```
 ExcelBatch/
@@ -98,7 +100,8 @@ ExcelBatch/
 
 ---
 
-## 🛠️ Requisitos
+## Requisitos 🛠️
+<a name="requisitos"></a>
 
 | Componente | Versión / Detalle |
 |---|---|
@@ -111,7 +114,8 @@ ExcelBatch/
 
 ---
 
-## 🚀 Instalación y Uso
+## Instalación y Uso 🚀
+<a name="instalacion-y-uso"></a>
 
 No hay nada que instalar. Solo necesitás Excel y los archivos `.vb`.
 
@@ -158,9 +162,10 @@ Cada macro te guía con ventanas de selección de carpeta. No necesitás editar 
 
 ---
 
-## 📖 Referencia de Scripts
+## Referencia de Scripts 📖
+<a name="referencia-de-scripts"></a>
 
-### 🔄 `Convert-To-Xlsx.vb`
+### `Convert-To-Xlsx.vb` 🔄
 
 Convierte todos los archivos `.xls` de una carpeta al formato moderno `.xlsx`, guardándolos en una carpeta de destino separada. **Los archivos originales no se modifican.**
 
@@ -178,7 +183,7 @@ ejecutarConvertToXlsx()  ' Muestra un mensaje informativo y luego llama a Conver
 
 ---
 
-### 🏷️ `Cambiar-Headunit.vb`
+### `Cambiar-Headunit.vb` 🏷️
 
 Recorre la columna A (desde la fila 2) de cada `.xlsx` en la carpeta seleccionada y reemplaza nombres descriptivos de headunits por sus slugs estandarizados usando `Select Case`.
 
@@ -204,7 +209,7 @@ CambiarHeadunit()
 
 ---
 
-### 📋 `Copiar-Pegar-Columna-EliminarUltimaCol.vb`
+### `Copiar-Pegar-Columna-EliminarUltimaCol.vb` 📋
 
 Procesa cada hoja de todos los `.xlsx` en la carpeta seleccionada. Aplica dos operaciones en secuencia:
 
@@ -222,7 +227,8 @@ CopiarYpegarColumnaYEliminarUltimaColumna()
 
 ---
 
-## 🔬 Detalles Técnicos
+## Detalles Técnicos 🔬
+<a name="detalles-tecnicos"></a>
 
 ### Patrón de iteración compartido
 
@@ -270,7 +276,8 @@ Los scripts no usan rangos fijos — detectan el último dato en tiempo de ejecu
 
 ---
 
-## 📤 Ejemplo de Ejecución
+## Ejemplo de Ejecución 📤
+<a name="ejemplo-de-ejecucion"></a>
 
 ### `Cambiar-Headunit.vb` — antes y después
 
@@ -298,7 +305,8 @@ La conversión se ha completado.  ✅
 
 ---
 
-## 📜 Licencia
+## Licencia 📜
+<a name="licencia"></a>
 
 Distribuido bajo la licencia **MIT**. Consultá el archivo `LICENSE` para más detalles.
 
