@@ -1,66 +1,43 @@
-Sub CambiarHeadunit()
-
-    Dim FolderPath As String
-    Dim FileName As String
-    Dim wb As Workbook  ' [FIX] Declarada explicitamente (antes era variable implicita global)
+Sub CopiarYpegarColumnaYEliminarUltimaColumna()
+    Dim wb As Workbook
     Dim ws As Worksheet
-    Dim lastRow As Long
-    Dim i As Long
+    Dim sFolder As String
+    Dim sFile As String
+    Dim lastColumn As Long  ' [FIX] Declarada al inicio del Sub, no dentro del For Each
     ' [FIX] Contadores para el resumen final
     Dim processed As Long
     Dim errors As Long
     Dim errLog As String
 
     With Application.FileDialog(msoFileDialogFolderPicker)
-        .Title = "Seleccione la carpeta que contiene los archivos"
-        If .Show = True Then
-            FolderPath = .SelectedItems(1) & "\"
-        Else
-            Exit Sub
-        End If
+        .AllowMultiSelect = False
+        .Title = "Seleccione la carpeta que contiene los archivos xlsx"
+        If .Show <> -1 Then Exit Sub
+        sFolder = .SelectedItems(1)
     End With
 
-    FileName = Dir(FolderPath & "*.xlsx")
-    Do While FileName <> ""
+    sFile = Dir(sFolder & "\*.xlsx")
+    Do While sFile <> ""
         ' [FIX] Activar manejo de errores por cada archivo del lote
         On Error GoTo ErrHandler
 
-        Set wb = Workbooks.Open(FileName:=FolderPath & FileName)
-
-        ' [FIX] Iterar sobre todas las hojas en lugar de solo Sheets(1)
+        Set wb = Workbooks.Open(sFolder & "\" & sFile)
         For Each ws In wb.Worksheets
-            lastRow = ws.Range("A" & ws.Rows.Count).End(xlUp).Row
-            For i = 2 To lastRow
-                Select Case ws.Range("A" & i).Value
-                    Case "MarcaA Gen 3.1 Base Plus 6.5 Inch Multimedia"
-                        ws.Range("A" & i).Value = "MarcaA-base-65-plus-gen31"
-                    Case "MarcaA Gen 3.1 Base 6.5 Inch Multimedia"
-                        ws.Range("A" & i).Value = "MarcaA-base-65-gen31"
-                    Case "MarcaB Gen 4 Base Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-base-7-gen4"
-                    Case "MarcaB Gen 4 High Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-high-116-gen4"
-                    Case "MarcaB Gen 4 Mid Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-mid-116-plus-gen4"
-                    Case "MarcaB Gen 4.5 Base Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-base-7-gen45"
-                    Case "MarcaB Gen 4.5 High Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-high-116-gen45"
-                    Case "MarcaB Gen 4.5 Mid Multimedia"
-                        ws.Range("A" & i).Value = "MarcaB-mid-116-plus-gen45"
-                End Select
-            Next i
-        Next ws
+            ' [FIX] ws.Rows.Count en lugar de Rows.Count sin prefijo
+            ws.Range("P2:P" & ws.Range("P" & ws.Rows.Count).End(xlUp).Row).Copy _
+                Destination:=ws.Range("D2")
 
-        wb.Save
-        wb.Close
+            lastColumn = ws.Cells(2, ws.Columns.Count).End(xlToLeft).Column
+            ws.Columns(lastColumn).Delete
+        Next ws
+        wb.Close SaveChanges:=True
         processed = processed + 1
         GoTo ContinueLoop
 
 ErrHandler:
         ' [FIX] Registrar el error y continuar con el siguiente archivo
         errors = errors + 1
-        errLog = errLog & "  - " & FileName & ": " & Err.Description & vbNewLine
+        errLog = errLog & "  - " & sFile & ": " & Err.Description & vbNewLine
         On Error Resume Next
         If Not wb Is Nothing Then wb.Close SaveChanges:=False
         On Error GoTo 0
@@ -68,7 +45,7 @@ ErrHandler:
 ContinueLoop:
         ' [FIX] Resetear el handler antes de la siguiente iteracion
         On Error GoTo 0
-        FileName = Dir()
+        sFile = Dir()
     Loop
 
     ' [FIX] Resumen al finalizar (antes no habia confirmacion)
